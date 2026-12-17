@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Finance Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="brand"><span class="logo" data-icon="rupee"></span><span class="label">Finance Manager</span></div>
+    <nav id="side-nav" aria-label="Main"></nav>
+    <button id="collapse" type="button"><span data-icon="panel"></span><span class="label">Collapse</span></button>
+  </aside>
+  <div id="page">
+    <header>
+      <div class="title"><h1>Finance Manager</h1><p id="today-text" class="muted small"></p></div>
+      <div id="global-search" class="search">
+        <span data-icon="search" data-size="15"></span>
+        <input id="global-q" type="search" placeholder="Search all transactions" aria-label="Search all transactions">
+        <ul id="global-results" class="card dropdown" hidden></ul>
+      </div>
+      <div class="header-actions">
+        <div class="popover">
+          <button class="icon-btn" type="button" data-pop="alerts-pop" aria-label="Notifications"><span data-icon="bell"></span><span id="alert-count" class="badge"></span></button>
+          <div id="alerts-pop" class="card dropdown" hidden><ul id="header-alerts" class="rows"></ul></div>
+        </div>
+        <button id="theme" class="icon-btn" type="button" aria-label="Toggle theme"></button>
+        <div class="popover">
+          <button class="icon-btn" type="button" data-pop="user-pop" aria-label="User profile"><span data-icon="user"></span></button>
+          <div id="user-pop" class="card dropdown pad" hidden><b>Demo user</b><p class="muted small">Sign-in arrives in a later phase.</p></div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div id="dashboard">
+        <section id="summary" aria-label="Financial overview"></section>
+        <div class="layout">
+          <section class="card" id="transactions">
+            <div class="card-head">
+              <div><h2 id="list-title"></h2><p id="list-sub" class="muted small"></p></div>
+              <button class="btn primary add" type="button"><span data-icon="plus" data-size="16"></span>Add Transaction</button>
+            </div>
+            <div class="toolbar">
+              <div class="date-nav">
+                <button id="prev" class="btn square" type="button" aria-label="Previous day" data-icon="left"></button>
+                <input id="date" type="date" aria-label="Select date">
+                <button id="next" class="btn square" type="button" aria-label="Next day" data-icon="right"></button>
+                <button id="go-today" class="btn" type="button">Today</button>
+              </div>
+              <div class="search"><span data-icon="search" data-size="15"></span><input id="day-q" type="search" placeholder="Search this day" aria-label="Search this day's transactions"></div>
+              <div id="filters" role="group" aria-label="Filter by type"></div>
+            </div>
+            <ul id="tx-list" class="rows"></ul>
+          </section>
+          <div class="side">
+            <section class="card">
+              <div class="card-head"><h2>Accounts</h2><button id="add-account" class="btn mini" type="button"><span data-icon="plus" data-size="14"></span>Add account</button></div>
+              <ul id="accounts" class="rows"></ul>
+            </section>
+            <section class="card">
+              <div class="card-head"><h2 id="breakdown-title"></h2><b id="breakdown-total"></b></div>
+              <ul id="breakdown" class="pad"></ul>
+            </section>
+            <section class="card">
+              <div class="card-head"><h2>Alerts and reminders</h2></div>
+              <ul id="alerts" class="rows"></ul>
+            </section>
+          </div>
+        </div>
+      </div>
+      <div id="placeholder" class="card pad center" hidden><h2 id="placeholder-title"></h2><p class="muted">Planned for a later phase.</p><a class="btn" href="#/">Back to Dashboard</a></div>
+    </main>
+  </div>
+  <nav id="mobile-nav" aria-label="Mobile"></nav>
+  <div id="toast" role="status" hidden><span id="toast-text"></span><button id="undo" type="button">Undo</button></div>
+  <dialog id="entry" aria-labelledby="entry-title">
+    <form id="entry-form" novalidate>
+      <div class="card-head"><h2 id="entry-title"></h2><button type="button" class="icon-btn close" aria-label="Close" data-icon="x"></button></div>
+      <div class="fields">
+        <div id="types" role="group" aria-label="Transaction type"></div>
+        <label data-field="direction">Direction<select name="direction"><option value="paid">I am paying back</option><option value="received">I am being paid back</option></select></label>
+        <div class="amount-row">
+          <label>Amount<span class="amount"><span>₹</span><input name="amount" inputmode="decimal" autocomplete="off" placeholder="0"></span></label>
+          <button id="calc-toggle" type="button" class="btn" aria-label="Calculator" aria-pressed="false" data-icon="calc"></button>
+        </div>
+        <p id="preview" class="muted small right"></p>
+        <p class="error" data-error="amount"></p>
+        <div id="calculator" hidden></div>
+        <div class="pair">
+          <label><span id="account-label">Paid from</span><select name="account"></select><span class="error" data-error="account"></span></label>
+          <label data-field="to">To account<select name="to"></select><span class="error" data-error="to"></span></label>
+        </div>
+        <label>Transaction name<input name="title" list="names" autocomplete="off"><span class="error" data-error="title"></span></label>
+        <label data-field="party">Person or organisation<input name="party" list="parties" autocomplete="off"><span class="error" data-error="party"></span></label>
+        <div class="pair" data-field="category">
+          <label>Category<input name="category" list="categories" autocomplete="off"><span class="error" data-error="category"></span></label>
+          <label>Subcategory (optional)<input name="subcategory" list="subcategories" autocomplete="off"></label>
+        </div>
+        <label>Date and time<input name="when" type="datetime-local"><span class="error" data-error="when"></span></label>
+        <label>Notes (optional)<textarea name="notes" rows="2"></textarea></label>
+        <datalist id="names"></datalist><datalist id="parties"></datalist><datalist id="categories"></datalist><datalist id="subcategories"></datalist>
+      </div>
+      <div class="actions"><button type="button" class="btn close">Cancel</button><button type="submit" class="btn primary">Save</button></div>
+    </form>
+  </dialog>
+  <dialog id="info" aria-labelledby="info-title">
+    <div class="card-head"><h2 id="info-title"></h2><button type="button" class="icon-btn close" aria-label="Close" data-icon="x"></button></div>
+    <div id="info-body" class="pad"></div>
+  </dialog>
+  <script src="icons.js"></script>
+  <script src="data.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
